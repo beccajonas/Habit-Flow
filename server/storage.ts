@@ -76,17 +76,19 @@ export class MemStorage implements IStorage {
 
   async createCompletion(insertCompletion: InsertCompletion): Promise<Completion> {
     const id = randomUUID();
+    const today = new Date().toISOString().split("T")[0];
     const completion: Completion = {
       id,
       habitId: insertCompletion.habitId,
-      completedDate: insertCompletion.completedDate,
+      completedDate: insertCompletion.completedDate || today,
     };
     this.completions.set(id, completion);
     return completion;
   }
 
   async deleteCompletionByHabitAndDate(habitId: string, date: string): Promise<boolean> {
-    for (const [id, completion] of this.completions.entries()) {
+    const entries = Array.from(this.completions.entries());
+    for (const [id, completion] of entries) {
       if (completion.habitId === habitId && completion.completedDate === date) {
         return this.completions.delete(id);
       }
@@ -95,7 +97,8 @@ export class MemStorage implements IStorage {
   }
 
   async deleteCompletionsByHabit(habitId: string): Promise<void> {
-    for (const [id, completion] of this.completions.entries()) {
+    const entries = Array.from(this.completions.entries());
+    for (const [id, completion] of entries) {
       if (completion.habitId === habitId) {
         this.completions.delete(id);
       }
