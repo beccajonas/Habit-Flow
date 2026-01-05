@@ -155,7 +155,7 @@ export default function Dashboard({ dialogOpen, onDialogOpenChange }: DashboardP
       {/* Header */}
       <div className="space-y-1">
         <h1 className="text-2xl font-semibold" data-testid="text-page-title">
-          Dashboard
+          My Dashboard
         </h1>
         <p className="text-muted-foreground" data-testid="text-today-date">
           {today}
